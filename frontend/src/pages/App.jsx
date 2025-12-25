@@ -7,8 +7,15 @@ import { DataProvider } from '../state/DataContext';
 function App() {
   return (
     <DataProvider>
-      <nav style={{padding: 16, borderBottom: '1px solid #ddd'}}>
-        <Link to="/">Items</Link>
+      <nav className="bg-gradient-to-r from-blue-600 to-blue-800 text-white p-4 shadow-lg">
+        <div className="container mx-auto flex justify-between items-center">
+          <Link to="/" className="text-2xl font-bold hover:text-blue-200 transition-colors">
+            🏠 Real Estate HQ
+          </Link>
+          <div className="space-x-4">
+            <Link to="/" className="hover:text-blue-200 transition-colors">Listings</Link>
+          </div>
+        </div>
       </nav>
       <Routes>
         <Route path="/" element={<Items />} />

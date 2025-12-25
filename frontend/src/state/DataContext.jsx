@@ -10,12 +10,16 @@ export function DataProvider({ children }) {
   const fetchItems = useCallback(async (params = {}, signal) => {
     setLoading(true);
     try {
-      const url = new URL(apiConfig.baseUrl + '/items');
+      let url = apiConfig.baseUrl + '/items';
+      const queryParams = [];
       Object.keys(params).forEach(key => {
         if (params[key] !== undefined && params[key] !== '') {
-          url.searchParams.append(key, params[key]);
+          queryParams.push(`${key}=${encodeURIComponent(params[key])}`);
         }
       });
+      if (queryParams.length > 0) {
+        url += '?' + queryParams.join('&');
+      }
       const res = await fetch(url, { signal });
       if (!res.ok) throw new Error('Failed to fetch');
       const json = await res.json();
